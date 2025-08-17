@@ -51,6 +51,7 @@ function DashboardExtension({ dashboardLinkConfig }: { dashboardLinkConfig: Dash
 
   const navLink = useMemo(() => {
     const pathArray = location.pathname.split('/patients/6f689b7a-ffcb-11e9-801d-ace2d380110c');
+    console.log('pathArray', pathArray);
     //const pathArray = location.pathname.split(`/patients/${patientUuid}`);
     const lastElement = pathArray[pathArray.length - 1];
     return decodeURIComponent(lastElement);
