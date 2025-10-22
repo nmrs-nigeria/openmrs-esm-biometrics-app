@@ -110,7 +110,6 @@ const PatientBiometricDashboard = ({ patientId, patientName }) => {
         return res.json();
       })
       .then((data) => {
-        console.log('recapture count data:', data[0]);
         setRecaptureCount(data[0] || 0);
         if (data[1] > 0) {
           setShowBaseReplacementFlag(true);
@@ -131,9 +130,6 @@ const PatientBiometricDashboard = ({ patientId, patientName }) => {
       if (!res.ok) throw new Error('Failed to fetch recaptureBaseCheck');
       const data = await res.json();
 
-      console.log('recaptureBaseCheck data:', data);
-      console.log('recaptureCount:', recaptureCount);
-
       if (Array.isArray(data) && data.length > 0) {
         const [isCapturedToday, isOver14Days] = data.map(String);
         const count = parseInt(recaptureCount);
@@ -153,7 +149,6 @@ const PatientBiometricDashboard = ({ patientId, patientName }) => {
       }
     } catch (err) {
       alert('System error. Please check that the Biometric service is running');
-      console.error(err);
     }
   };
 
@@ -161,8 +156,6 @@ const PatientBiometricDashboard = ({ patientId, patientName }) => {
   const scanBase = async (idx) => {
     const label = fingerLabels[idx];
     const position = apiFingerPosition[label];
-    console.log('Base FP position:', position);
-
     try {
       setModal('loading');
       const res = await fetch(`${BIOMETRIC_URL}/CapturePrint?fingerPosition=${position}`);
@@ -174,7 +167,6 @@ const PatientBiometricDashboard = ({ patientId, patientName }) => {
       }
 
       const data = await res.json();
-      console.log('data:', data);
 
       if (data?.Image && data?.imageQuality >= 60 && data?.ErrorMessage === '') {
         const newImages = [...images];
@@ -203,7 +195,7 @@ const PatientBiometricDashboard = ({ patientId, patientName }) => {
           ErrorCode: data.ErrorCode,
           ErrorMessage: data.ErrorMessage,
         });
-        console.log('newCapturedPrint', newCapturedPrint);
+
         setCapturedPrint(newCapturedPrint);
       } else if (data?.ErrorCode === -1 && data?.imageQuality < 60) {
         alert(`Low quality detected for ${label} (${data?.imageQuality ?? 'unknown'}%). Kindly try again.`);
@@ -221,7 +213,6 @@ const PatientBiometricDashboard = ({ patientId, patientName }) => {
   const scanRecapture = async (idx) => {
     const label = fingerLabels[idx];
     const position = apiFingerPosition[label];
-    console.log('Recapture FP position:', position);
 
     try {
       setModal('loading');
@@ -236,7 +227,6 @@ const PatientBiometricDashboard = ({ patientId, patientName }) => {
       }
 
       const data = await res.json();
-      console.log('data:', data);
 
       if (data?.Image && data?.imageQuality >= 60 && data?.ErrorMessage === '') {
         const newImages = [...images];
@@ -265,7 +255,6 @@ const PatientBiometricDashboard = ({ patientId, patientName }) => {
           ErrorCode: data.ErrorCode,
           ErrorMessage: data.ErrorMessage,
         });
-        console.log('newRecapturedPrint', newRecapturedPrint);
         setCapturedPrint(newRecapturedPrint);
       } else if (data?.ErrorCode === -1 && data?.imageQuality < 60) {
         alert(`Low quality detected for ${label} (${data?.imageQuality ?? 'unknown'}%). Kindly try again.`);
@@ -287,7 +276,7 @@ const PatientBiometricDashboard = ({ patientId, patientName }) => {
     setModal('loading');
     const saveUrl = `${BIOMETRIC_URL}/SaveToDatabase`;
     const model = { FingerPrintList: capturedPrint, PatientUUID: patientId };
-    console.log('model:', model);
+
     fetch(saveUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -295,7 +284,6 @@ const PatientBiometricDashboard = ({ patientId, patientName }) => {
     })
       .then((res) => res.json())
       .then((response) => {
-        console.log('Base FP response', response);
         setModal('none');
         if (response?.ErrorMessage) {
           alert(response.ErrorMessage);
@@ -336,8 +324,6 @@ const PatientBiometricDashboard = ({ patientId, patientName }) => {
       //   alert("Fingerprint Re-capture saved Successfully"); //Unexpected server response
       //   return window.location.reload();
       // }
-      console.log('Recapture FP response', response);
-      console.log('Recapture FP response', message);
       switch (message) {
         case undefined:
           alert('No Feedaback! Fingerprint Re-capture saved Successfully');
@@ -380,8 +366,6 @@ const PatientBiometricDashboard = ({ patientId, patientName }) => {
       const message = response?.ErrorMessage?.toString();
 
       if (message) {
-        console.log('Replace Base response', response);
-        console.log('Replace Base response message', message);
         setShowModalNoMatchSaved(true);
         setRecaptureMessage(message);
         //window.location.reload();
@@ -418,7 +402,6 @@ const PatientBiometricDashboard = ({ patientId, patientName }) => {
     } catch (err) {
       alert('System error. Please check that the Biometric service is running');
       window.location.reload();
-      console.error(err);
     } finally {
       setModal('none');
     }
