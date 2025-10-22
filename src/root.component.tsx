@@ -8,7 +8,7 @@ const Root: React.FC = () => {
   const { t } = useTranslation();
 
   // Example hardcoded values for demonstration
-  const patientId = '6f689b7a-ffcb-11e9-801d-ace2d380110c'; //getPatientUuidFromStore();
+  const patientId = getPatientUuidFromStore();
 
   const patientName = '';
 

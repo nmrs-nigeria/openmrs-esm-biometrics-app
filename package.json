@@ -1,6 +1,6 @@
 {
   "name": "@nmrs-community/esm-patient-biometrics-app",
-  "version": "1.0.3",
+  "version": "1.0.5",
   "license": "MPL-2.0",
   "description": "An OpenMRS seed application for building microfrontends",
   "browser": "dist/nmrs-community-esm-patient-biometrics-app.js",
